@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin — GAZMETEK</title><link rel="stylesheet" href="styles.css"><script src="admin.js" defer></script></head>
+<body>
+<header class="header header-solid"><a class="brand" href="index.html">GAZMETEK<small>جزمتك</small></a><a href="index.html">Back to site</a></header>
+<main class="legal" style="max-width:1100px">
+  <p class="eyebrow">Static demo</p><h1>Product administration</h1>
+  <p><strong>Important:</strong> This fallback stores products only in this browser's local storage and has no server-side authentication. It is not secure for public production use. Real protected admin access requires Supabase/Auth and a backend; no credential is stored in this page.</p>
+  <div class="trust" style="grid-template-columns:repeat(3,1fr);margin-bottom:35px"><div><strong id="stat-products">0</strong><span>Products</span></div><div><strong id="stat-featured">0</strong><span>Featured</span></div><div><strong id="stat-offers">0</strong><span>Offers</span></div></div>
+  <form id="product-form" class="admin-form">
+    <input type="hidden" id="product-id">
+    <label>Product name<input id="name" required></label><label>Brand<input id="brand" value="GAZMETEK Select"></label>
+    <label>Price EGP<input id="price" type="number" min="0" required></label><label>Old price (optional)<input id="old-price" type="number" min="0"></label>
+    <label>Category<select id="category" required></select></label><label>Image URL<input id="image" type="url" required></label>
+    <label>Amazon affiliate URL<input id="affiliate" type="url" required></label><label>Description<textarea id="description" required></textarea></label>
+    <label>Details<textarea id="details"></textarea></label>
+    <label class="check"><input id="featured" type="checkbox"> Featured</label><label class="check"><input id="newest" type="checkbox"> New arrival</label><label class="check"><input id="available" type="checkbox" checked> Available</label>
+    <button class="button" type="submit">Publish product</button><button id="cancel-edit" type="button" style="display:none">Cancel edit</button>
+  </form>
+  <h2>Products</h2><div id="admin-products"></div>
+</main>
+</body></html>
